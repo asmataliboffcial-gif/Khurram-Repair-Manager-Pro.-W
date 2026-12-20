@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khurram Repair Manager Pro</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:white;font-family:Arial}
+header{background:#14243b;padding:22px;text-align:center}
+header h2{color:#28d9ff;margin:5px}
+main{padding:16px;max-width:650px;margin:auto}
+.card{background:#19283d;padding:17px;border-radius:13px;margin-bottom:14px}
+input,select{width:100%;padding:13px;margin:7px 0;background:#263950;color:white;border:1px solid #425873;border-radius:8px}
+button{background:#08a9d6;color:white;border:0;padding:13px;border-radius:8px;width:100%;font-weight:bold;margin-top:8px}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat .card{text-align:center}
+small{color:#a9bdcf}
+#photo{width:100%;max-height:180px;object-fit:contain;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+<h2>KHURRAM REPAIR MANAGER PRO</h2>
+<small>Professional Repair Management System</small>
+</header>
+<main>
+<div class="stat">
+<div class="card">CUSTOMERS<h2 id="customers">0</h2></div>
+<div class="card">REPAIRS<h2 id="repairs">0</h2></div>
+</div>
+
+<div class="card">
+<h3>➕ Customer & Repair Entry</h3>
+<input id="name" placeholder="Customer Name">
+<input id="phone" placeholder="Mobile Number">
+<select id="device">
+<option>Mobile Repair</option>
+<option>Laptop Repair</option>
+<option>PC Repair</option>
+<option>Xbox Repair</option>
+</select>
+<input id="model" placeholder="Device Model">
+<input id="problem" placeholder="Repair Problem">
+<input id="price" type="number" placeholder="Repair Charges (PKR)">
+<label>Customer Device Photo</label>
+<input id="image" type="file" accept="image/*">
+<img id="photo" hidden>
+<button onclick="addRepair()">SAVE REPAIR</button>
+</div>
+
+<div class="card">
+<h3>🔧 Repair Records</h3>
+<div id="records">No repair records yet.</div>
+</div>
+
+<div class="card">
+<h3>💰 Daily Accounts</h3>
+<p>Total Repair Charges: PKR <b id="income">0</b></p>
+</div>
+</main>
+
+<script>
+let data=JSON.parse(localStorage.getItem("repairs")||"[]");
+let photoData="";
+document.getElementById("image").onchange=e=>{
+let file=e.target.files[0];
+if(!file)return;
+let reader=new FileReader();
+reader.onload=()=>{
+photoData=reader.result;
+let img=document.getElementById("photo");
+img.src=photoData;img.hidden=false;
+};
+reader.readAsDataURL(file);
+};
+
+function addRepair(){
+let name=document.getElementById("name").value.trim();
+let phone=document.getElementById("phone").value.trim();
+let price=Number(document.getElementById("price").value);
+if(!name||!phone){alert("Enter customer name and phone");return;}
+data.push({
+name,phone,
+device:document.getElementById("device").value,
+model:document.getElementById("model").value,
+problem:document.getElementById("problem").value,
+price,
+status:"Pending",
+photo:photoData
+});
+localStorage.setItem("repairs",JSON.stringify(data));
+photoData="";
+document.getElementById("image").value="";
+document.getElementById("photo").hidden=true;
+["name","phone","model","problem","price"].forEach(id=>document.getElementById(id).value="");
+show();
+}
+function show(){
+document.getElementById("customers").innerText=data.length;
+document.getElementById("repairs").innerText=data.length;
+document.getElementById("income").innerText=data.reduce((s,r)=>s+r.price,0);
+let box=document.getElementById("records");
+box.innerHTML="";
+if(!data.length){box.innerText="No repair records yet.";return;}
+data.forEach((r,i)=>{
+let div=document.createElement("div");
+div.className="card";
+let title=document.createElement("b");
+title.textContent=r.name+" - "+r.device;
+let details=document.createElement("p");
+details.textContent=r.phone+" | "+r.model+" | "+r.problem+" | PKR "+r.price;
+let status=document.createElement("select");
+["Pending","In Progress","Completed"].forEach(s=>{
+let op=document.createElement("option");
+op.value=s;op.textContent=s;status.appendChild(op);
+});
+status.value=r.status;
+status.onchange=()=>{data[i].status=status.value;localStorage.setItem("repairs",JSON.stringify(data));};
+div.append(title,details,status);
+if(r.photo){
+let img=document.createElement("img");
+img.src=r.photo;img.style.width="100%";img.style.maxHeight="150px";img.style.objectFit="contain";div.append(img);
+}
+box.append(div);
+});
+}
+show();
+</script>
+</body>
+</html>
