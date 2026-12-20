@@ -360,5 +360,121 @@ URL.revokeObjectURL(a.href);
 }
 render();
 </script>
+  
+<style>
+#krm-security {
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: #fff;
+  padding: 20px;
+  border-radius: 18px;
+  margin: 15px;
+  box-shadow: 0 8px 25px #0002;
+}
+#krm-security h2 { margin: 0 0 6px; }
+#krm-security .sub {
+  color: #aab7ca;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+.krm-sec-card {
+  background: #1d2a3d;
+  border: 1px solid #34445c;
+  border-radius: 13px;
+  padding: 14px;
+  margin: 12px 0;
+}
+.krm-sec-card strong { display:block; margin-bottom:5px; }
+.krm-sec-card small { color:#aab7ca; display:block; margin-bottom:12px; }
+.krm-sec-btn {
+  width:100%;
+  border:0;
+  padding:12px;
+  border-radius:9px;
+  background:#2784ed;
+  color:white;
+  font-weight:bold;
+  font-size:14px;
+}
+.krm-sec-btn.secondary { background:#34445c; }
+#krm-sec-status {
+  color:#9dc5ff;
+  font-size:12px;
+  margin-top:14px;
+}
+</style>
+
+<section id="krm-security">
+  <h2>🔐 Security Center</h2>
+  <div class="sub">Khurram Repair Manager Pro · Account Protection</div>
+
+  <div class="krm-sec-card">
+    <strong>🔑 Change Password</strong>
+    <small>Update your current admin password.</small>
+    <button class="krm-sec-btn" onclick="changePassword()">Change Password</button>
+  </div>
+
+  <div class="krm-sec-card">
+    <strong>❓ Forgot Password</strong>
+    <small>Get help if you cannot access your account.</small>
+    <button class="krm-sec-btn secondary" onclick="forgotPassword()">Forgot Password</button>
+  </div>
+
+  <div class="krm-sec-card">
+    <strong>🛡️ Password Recovery</strong>
+    <small>Recovery options for your administrator account.</small>
+    <button class="krm-sec-btn secondary" onclick="recoveryPassword()">Recovery Options</button>
+  </div>
+
+  <div class="krm-sec-card">
+    <strong>🚪 Logout</strong>
+    <small>Exit your current app session.</small>
+    <button class="krm-sec-btn secondary" onclick="krmLogout()">Logout</button>
+  </div>
+
+  <div class="krm-sec-card">
+    <strong>📱 New Device Approval</strong>
+    <small>New mobile authorization setup.</small>
+    <button class="krm-sec-btn secondary" onclick="deviceApproval()">Device Approval</button>
+  </div>
+
+  <div id="krm-sec-status">Account security settings</div>
+</section>
+
+<script>
+function changePassword(){
+ let old=prompt("Enter old password:");
+ if(old!==localStorage.getItem("krm_password")){
+  alert("Incorrect old password");
+  return;
+ }
+ let pass=prompt("Enter new password (minimum 8 characters):");
+ if(!pass || pass.length<8){
+  alert("Password must be at least 8 characters");
+  return;
+ }
+ let confirmPass=prompt("Confirm new password:");
+ if(pass!==confirmPass){
+  alert("Passwords do not match");
+  return;
+ }
+ localStorage.setItem("krm_password",pass);
+ alert("Password updated successfully!");
+}
+
+function forgotPassword(){
+ alert("Password recovery is not connected yet.");
+}
+function recoveryPassword(){
+ alert("Secure recovery setup is not connected yet.");
+}
+function krmLogout(){
+ location.reload();
+}
+function deviceApproval(){
+ alert("Online device approval requires a secure backend.");
+}
+</script>
+
 </body>
 </html>
