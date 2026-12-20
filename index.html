@@ -1,132 +1,303 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Khurram Repair Manager Pro</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1220;color:white;font-family:Arial}
-header{background:#14243b;padding:22px;text-align:center}
-header h2{color:#28d9ff;margin:5px}
-main{padding:16px;max-width:650px;margin:auto}
-.card{background:#19283d;padding:17px;border-radius:13px;margin-bottom:14px}
-input,select{width:100%;padding:13px;margin:7px 0;background:#263950;color:white;border:1px solid #425873;border-radius:8px}
-button{background:#08a9d6;color:white;border:0;padding:13px;border-radius:8px;width:100%;font-weight:bold;margin-top:8px}
-.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat .card{text-align:center}
-small{color:#a9bdcf}
-#photo{width:100%;max-height:180px;object-fit:contain;margin-top:10px}
+body{margin:0;background:#0b1220;color:#edf4ff;font-family:Arial}
+header{background:#142943;padding:20px;text-align:center}
+header h2{color:#35d9ff;margin:5px}
+nav{display:flex;overflow:auto;background:#17283e}
+nav button{min-width:105px;border-radius:0;background:#17283e}
+main{padding:14px;max-width:850px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+.card{background:#192a40;padding:16px;border-radius:12px;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#203750;padding:14px;border-radius:10px}
+.stat small{color:#b5c8d9}
+.stat h2{color:#36d9ff;margin:8px 0}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;background:#263950;color:white;border:1px solid #50647b;border-radius:7px}
+button{background:#08a8d5;color:white;border:0;padding:12px;border-radius:7px;margin:4px 0;font-weight:bold}
+.danger{background:#bd3c4c}
+.success{background:#138b65}
+.item{background:#23364c;padding:12px;border-radius:9px;margin:9px 0;overflow-wrap:anywhere}
+.item button{width:auto}
+small{color:#b8c9d8}
+h3{color:#40d9ff}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:8px;border-bottom:1px solid #40536a;text-align:left}
 </style>
 </head>
 <body>
 <header>
 <h2>KHURRAM REPAIR MANAGER PRO</h2>
-<small>Professional Repair Management System</small>
+<small>Complete Shop Management | PKR</small>
 </header>
+<nav>
+<button onclick="tab('home')">Dashboard</button>
+<button onclick="tab('repairs')">Repairs</button>
+<button onclick="tab('parts')">Parts Stock</button>
+<button onclick="tab('expenses')">Expenses</button>
+<button onclick="tab('reports')">Profit Reports</button>
+</nav>
 <main>
-<div class="stat">
-<div class="card">CUSTOMERS<h2 id="customers">0</h2></div>
-<div class="card">REPAIRS<h2 id="repairs">0</h2></div>
-</div>
 
+<section id="home" class="page active">
+<h3>Shop Dashboard</h3>
+<div class="grid">
+<div class="stat"><small>Total Repairs</small><h2 id="totalRepairs">0</h2></div>
+<div class="stat"><small>Parts Stock</small><h2 id="totalParts">0</h2></div>
+<div class="stat"><small>Total Sales</small><h2 id="sales">0</h2></div>
+<div class="stat"><small>Net Profit</small><h2 id="profit">0</h2></div>
+</div>
 <div class="card">
-<h3>➕ Customer & Repair Entry</h3>
-<input id="name" placeholder="Customer Name">
-<input id="phone" placeholder="Mobile Number">
+<h3>Today's Accounts</h3>
+<p>Today's Sales: PKR <b id="todaySales">0</b></p>
+<p>Today's Expenses: PKR <b id="todayExpenses">0</b></p>
+<p>Today's Net Profit: PKR <b id="todayProfit">0</b></p>
+</div>
+<div class="card">
+<h3>Business Information</h3>
+<p>Khurram Repair Manager Pro</p>
+<small>Mobile | Laptop | PC | Xbox Repairing</small>
+</div>
+</section>
+
+<section id="repairs" class="page">
+<h3>Customer & Repair Entry</h3>
+<div class="card">
+<input id="customer" placeholder="Customer Name">
+<input id="phone" placeholder="Phone Number">
 <select id="device">
-<option>Mobile Repair</option>
-<option>Laptop Repair</option>
-<option>PC Repair</option>
-<option>Xbox Repair</option>
+<option>Mobile</option><option>Laptop</option>
+<option>PC</option><option>Xbox</option>
 </select>
 <input id="model" placeholder="Device Model">
-<input id="problem" placeholder="Repair Problem">
-<input id="price" type="number" placeholder="Repair Charges (PKR)">
-<label>Customer Device Photo</label>
-<input id="image" type="file" accept="image/*">
-<img id="photo" hidden>
+<input id="imei" placeholder="IMEI / Serial Number">
+<textarea id="fault" placeholder="Customer Complaint / Fault"></textarea>
+<input id="partCost" type="number" placeholder="Parts Cost (PKR)">
+<input id="partCharge" type="number" placeholder="Parts Selling Price (PKR)">
+<input id="labour" type="number" placeholder="Labour Charges (PKR)">
+<input id="received" type="number" placeholder="Amount Received (PKR)">
+<select id="status">
+<option>Pending</option>
+<option>In Progress</option>
+<option>Completed</option>
+<option>Delivered</option>
+</select>
 <button onclick="addRepair()">SAVE REPAIR</button>
 </div>
+<h3>Repair Records</h3>
+<div id="repairList"></div>
+</section>
 
+<section id="parts" class="page">
+<h3>Parts Inventory</h3>
 <div class="card">
-<h3>🔧 Repair Records</h3>
-<div id="records">No repair records yet.</div>
+<input id="partName" placeholder="Part Name">
+<input id="supplier" placeholder="Supplier Name">
+<input id="quantity" type="number" placeholder="Quantity Purchased">
+<input id="buy" type="number" placeholder="Purchase Price Per Piece">
+<input id="sell" type="number" placeholder="Selling Price Per Piece">
+<button onclick="addPart()">ADD PART / PURCHASE STOCK</button>
 </div>
+<h3>Available Stock</h3>
+<div id="partsList"></div>
+</section>
 
+<section id="expenses" class="page">
+<h3>Shop Expenses</h3>
 <div class="card">
-<h3>💰 Daily Accounts</h3>
-<p>Total Repair Charges: PKR <b id="income">0</b></p>
+<input id="expenseName" placeholder="Expense Name (Rent, Electricity etc.)">
+<input id="expenseAmount" type="number" placeholder="Amount PKR">
+<input id="expenseDate" type="date">
+<button onclick="addExpense()">SAVE EXPENSE</button>
 </div>
+<h3>Expense Records</h3>
+<div id="expenseList"></div>
+</section>
+
+<section id="reports" class="page">
+<h3>Business Profit & Loss</h3>
+<div class="card">
+<p>Total Repair Sales: PKR <b id="rSales">0</b></p>
+<p>Total Parts Purchases: PKR <b id="rPurchases">0</b></p>
+<p>Repair Parts Cost: PKR <b id="rPartCost">0</b></p>
+<p>Labour Income: PKR <b id="rLabour">0</b></p>
+<p>Parts Profit: PKR <b id="rPartProfit">0</b></p>
+<p>Total Expenses: PKR <b id="rExpenses">0</b></p>
+<hr>
+<h2>Net Profit: PKR <span id="rProfit">0</span></h2>
+<p>Customer Outstanding: PKR <b id="outstanding">0</b></p>
+</div>
+<div class="card">
+<h3>Monthly Report</h3>
+<input id="reportMonth" type="month" onchange="render()">
+<p>Monthly Sales: PKR <b id="monthSales">0</b></p>
+<p>Monthly Expenses: PKR <b id="monthExpenses">0</b></p>
+<p>Monthly Net Profit: PKR <b id="monthProfit">0</b></p>
+<button onclick="window.print()">PRINT REPORT</button>
+</div>
+<div class="card">
+<button class="danger" onclick="backup()">EXPORT BACKUP</button>
+<small>Download your shop records as JSON.</small>
+</div>
+</section>
 </main>
-
 <script>
-let data=JSON.parse(localStorage.getItem("repairs")||"[]");
-let photoData="";
-document.getElementById("image").onchange=e=>{
-let file=e.target.files[0];
-if(!file)return;
-let reader=new FileReader();
-reader.onload=()=>{
-photoData=reader.result;
-let img=document.getElementById("photo");
-img.src=photoData;img.hidden=false;
+const load=k=>JSON.parse(localStorage.getItem(k)||"[]");
+let repairs=load("kr_repairs");
+let parts=load("kr_parts");
+let expenses=load("kr_expenses");
+const save=()=>{
+localStorage.setItem("kr_repairs",JSON.stringify(repairs));
+localStorage.setItem("kr_parts",JSON.stringify(parts));
+localStorage.setItem("kr_expenses",JSON.stringify(expenses));
+render();
 };
-reader.readAsDataURL(file);
-};
-
+const val=id=>document.getElementById(id).value;
+const num=id=>Number(val(id))||0;
+const money=n=>Math.round(n).toLocaleString("en-PK");
+const today=()=>new Date().toLocaleDateString("en-CA");
+function tab(id){
+document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+render();
+}
 function addRepair(){
-let name=document.getElementById("name").value.trim();
-let phone=document.getElementById("phone").value.trim();
-let price=Number(document.getElementById("price").value);
-if(!name||!phone){alert("Enter customer name and phone");return;}
-data.push({
-name,phone,
-device:document.getElementById("device").value,
-model:document.getElementById("model").value,
-problem:document.getElementById("problem").value,
-price,
-status:"Pending",
-photo:photoData
-});
-localStorage.setItem("repairs",JSON.stringify(data));
-photoData="";
-document.getElementById("image").value="";
-document.getElementById("photo").hidden=true;
-["name","phone","model","problem","price"].forEach(id=>document.getElementById(id).value="");
-show();
+if(!val("customer").trim()||!val("phone").trim()){
+alert("Enter customer name and phone");return;
 }
-function show(){
-document.getElementById("customers").innerText=data.length;
-document.getElementById("repairs").innerText=data.length;
-document.getElementById("income").innerText=data.reduce((s,r)=>s+r.price,0);
-let box=document.getElementById("records");
-box.innerHTML="";
-if(!data.length){box.innerText="No repair records yet.";return;}
-data.forEach((r,i)=>{
-let div=document.createElement("div");
-div.className="card";
-let title=document.createElement("b");
-title.textContent=r.name+" - "+r.device;
-let details=document.createElement("p");
-details.textContent=r.phone+" | "+r.model+" | "+r.problem+" | PKR "+r.price;
-let status=document.createElement("select");
-["Pending","In Progress","Completed"].forEach(s=>{
-let op=document.createElement("option");
-op.value=s;op.textContent=s;status.appendChild(op);
+let cost=num("partCost"),charge=num("partCharge"),lab=num("labour");
+let received=num("received");
+if(received>charge+lab){alert("Received amount cannot exceed bill");return;}
+repairs.push({
+id:Date.now(),date:today(),
+customer:val("customer"),phone:val("phone"),
+device:val("device"),model:val("model"),
+imei:val("imei"),fault:val("fault"),
+cost,charge,labour:lab,received,
+status:val("status")
 });
-status.value=r.status;
-status.onchange=()=>{data[i].status=status.value;localStorage.setItem("repairs",JSON.stringify(data));};
-div.append(title,details,status);
-if(r.photo){
-let img=document.createElement("img");
-img.src=r.photo;img.style.width="100%";img.style.maxHeight="150px";img.style.objectFit="contain";div.append(img);
+["customer","phone","model","imei","fault","partCost","partCharge","labour","received"].forEach(x=>document.getElementById(x).value="");
+save();alert("Repair saved successfully");
 }
-box.append(div);
+function addPart(){
+let q=num("quantity"),b=num("buy"),s=num("sell");
+if(!val("partName").trim()||q<=0||b<=0){alert("Enter valid part details");return;}
+parts.push({
+id:Date.now(),name:val("partName"),
+supplier:val("supplier"),qty:q,buy:b,sell:s,date:today()
 });
+["partName","supplier","quantity","buy","sell"].forEach(x=>document.getElementById(x).value="");
+save();alert("Stock added");
 }
-show();
+function addExpense(){
+let amount=num("expenseAmount");
+if(!val("expenseName").trim()||amount<=0){alert("Enter expense details");return;}
+expenses.push({
+name:val("expenseName"),amount,
+date:val("expenseDate")||today()
+});
+document.getElementById("expenseName").value="";
+document.getElementById("expenseAmount").value="";
+save();alert("Expense saved");
+}
+function removeItem(type,i){
+if(!confirm("Delete this record?"))return;
+if(type==="repair")repairs.splice(i,1);
+if(type==="part")parts.splice(i,1);
+if(type==="expense")expenses.splice(i,1);
+save();
+}
+function totals(list){
+return list.reduce((s,x)=>s+x,0);
+}
+function render(){
+let sales=totals(repairs.map(r=>r.charge+r.labour));
+let partCost=totals(repairs.map(r=>r.cost));
+let labour=totals(repairs.map(r=>r.labour));
+let partProfit=totals(repairs.map(r=>r.charge-r.cost));
+let exp=totals(expenses.map(e=>e.amount));
+let profit=labour+partProfit-exp;
+let received=totals(repairs.map(r=>r.received));
+let outstanding=sales-received;
+let stock=totals(parts.map(p=>p.qty));
+let todaySales=totals(repairs.filter(r=>r.date===today()).map(r=>r.charge+r.labour));
+let todayExpenses=totals(expenses.filter(e=>e.date===today()).map(e=>e.amount));
+let todayCost=totals(repairs.filter(r=>r.date===today()).map(r=>r.cost));
+let todayProfit=todaySales-todayCost-todayExpenses;
+const put=(id,n)=>document.getElementById(id).textContent=money(n);
+put("totalRepairs",repairs.length);
+put("totalParts",stock);
+put("sales",sales);
+put("profit",profit);
+put("todaySales",todaySales);
+put("todayExpenses",todayExpenses);
+put("todayProfit",todayProfit);
+put("rSales",sales);
+put("rPartCost",partCost);
+put("rLabour",labour);
+put("rPartProfit",partProfit);
+put("rExpenses",exp);
+put("rProfit",profit);
+put("outstanding",outstanding);
+put("rPurchases",totals(parts.map(p=>p.qty*p.buy)));
+document.getElementById("repairList").innerHTML=repairs.map((r,i)=>`
+<div class="item">
+<b>${esc(r.customer)}</b> - ${esc(r.device)} ${esc(r.model)}
+<p>${esc(r.phone)} | ${esc(r.fault)}</p>
+<p>Bill: PKR ${money(r.charge+r.labour)} | Received: ${money(r.received)}</p>
+<p>Parts cost: ${money(r.cost)} | Labour: ${money(r.labour)}</p>
+<select onchange="changeStatus(${i},this.value)">
+${["Pending","In Progress","Completed","Delivered"].map(s=>`<option ${r.status===s?"selected":""}>${s}</option>`).join("")}
+</select>
+<button onclick="removeItem('repair',${i})" class="danger">Delete</button>
+</div>`).join("")||"No repairs yet";
+document.getElementById("partsList").innerHTML=parts.map((p,i)=>`
+<div class="item"><b>${esc(p.name)}</b>
+<p>Supplier: ${esc(p.supplier)} | Stock: ${p.qty}</p>
+<p>Buy: ${money(p.buy)} | Sell: ${money(p.sell)}</p>
+<button onclick="usePart(${i})">Use 1 Part</button>
+<button onclick="removeItem('part',${i})" class="danger">Delete</button></div>`).join("")||"No parts yet";
+document.getElementById("expenseList").innerHTML=expenses.map((e,i)=>`
+<div class="item">${esc(e.name)} — PKR ${money(e.amount)}
+<p>${e.date}</p>
+<button onclick="removeItem('expense',${i})" class="danger">Delete</button></div>`).join("")||"No expenses";
+let month=val("reportMonth")||today().slice(0,7);
+let mr=repairs.filter(r=>r.date.startsWith(month));
+let me=expenses.filter(e=>e.date.startsWith(month));
+let ms=totals(mr.map(r=>r.charge+r.labour));
+let mc=totals(mr.map(r=>r.cost));
+let mx=totals(me.map(e=>e.amount));
+put("monthSales",ms);
+put("monthExpenses",mx);
+put("monthProfit",ms-mc-mx);
+}
+function changeStatus(i,s){repairs[i].status=s;save();}
+function usePart(i){
+if(parts[i].qty<=0){alert("Out of stock");return;}
+parts[i].qty--;
+save();
+}
+function esc(s){
+return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function backup(){
+let data={repairs,parts,expenses};
+let a=document.createElement("a");
+let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+a.href=URL.createObjectURL(blob);
+a.download="Khurram-Shop-Backup.json";
+a.click();
+URL.revokeObjectURL(a.href);
+}
+render();
 </script>
 </body>
 </html>
