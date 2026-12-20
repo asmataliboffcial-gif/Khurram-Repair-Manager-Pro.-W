@@ -1,6 +1,67 @@
 
 
 <!DOCTYPE html>
+<style>
+#krm-login{
+position:fixed;
+inset:0;
+z-index:99999;
+background:#101827;
+display:flex;
+align-items:center;
+justify-content:center;
+font-family:Arial;
+}
+#krm-login .panel{
+background:#1e293b;
+padding:25px;
+border-radius:15px;
+width:85%;
+max-width:340px;
+color:white;
+text-align:center;
+}
+#krm-login input,#krm-login button{
+width:100%;
+padding:13px;
+margin:9px 0;
+box-sizing:border-box;
+border:0;
+border-radius:8px;
+}
+#krm-login button{
+background:#0284c7;
+color:white;
+font-weight:bold;
+}
+</style>
+
+<div id="krm-login">
+<div class="panel">
+<h2>Khurram Repair Manager Pro</h2>
+<p>Admin Login</p>
+<input id="krm-user" placeholder="Username">
+<input id="krm-pass" type="password" placeholder="Password">
+<button onclick="krmLogin()">Login</button>
+<p id="krm-msg"></p>
+</div>
+</div>
+
+<script>
+function krmLogin(){
+const user=document.getElementById("krm-user").value;
+const pass=document.getElementById("krm-pass").value;
+if(user==="admin" && pass===""){
+document.getElementById("krm-msg").innerText="Password enter karein";
+return;
+}
+if(user==="admin" && pass===localStorage.getItem("krm_password")){
+document.getElementById("krm-login").style.display="none";
+}else{
+document.getElementById("krm-msg").innerText="Login details ghalat hain";
+}
+}
+</script>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
