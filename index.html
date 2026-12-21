@@ -1,104 +1,203 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071326">
-<title>Khurram Repair Manager Pro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080B12">
+<title>Khurram Repair Manager X</title>
 <style>
-:root{--bg:#071326;--panel:#11243e;--cyan:#00e5ff;--blue:#3478ff;--green:#20d6a0;--red:#ff5874;--text:#edf6ff;--muted:#9bb0ca}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#19365c,#071326 55%);font-family:Arial,sans-serif;color:var(--text)}
-header{padding:18px 15px;background:#08172c;border-bottom:1px solid #244565;position:sticky;top:0;z-index:5}.brand{font-size:20px;font-weight:900;color:var(--cyan);text-shadow:0 0 13px #00dfff}.sub{font-size:10px;color:var(--muted);margin-top:5px;letter-spacing:1px}
-main{max-width:950px;margin:auto;padding:14px 14px 100px}h2{font-size:19px;margin:20px 0 12px}h3{font-size:15px;margin:0 0 12px}
-.card{background:linear-gradient(145deg,#142b48,#0d1c32);border:1px solid #294968;border-radius:15px;padding:15px;margin-bottom:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:#102541;border:1px solid #294968;border-radius:13px;padding:13px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;color:var(--cyan);font-size:19px;margin-top:8px;overflow-wrap:anywhere}
-label{font-size:12px;color:#b8cce2;display:block;margin-top:5px}input,select,textarea{width:100%;padding:12px;margin:6px 0 10px;background:#09172b;border:1px solid #294968;border-radius:9px;color:white;font-size:14px}textarea{min-height:75px}
-button{border:0;border-radius:9px;padding:11px 14px;background:linear-gradient(100deg,#087dcb,#354fff);color:white;font-weight:bold;margin:3px;cursor:pointer}button.secondary{background:#29405d}button.green{background:#087d62}button.danger{background:#a72d48}button.small{font-size:11px;padding:7px}
-.page{display:none}.page.active{display:block}.nav{position:fixed;bottom:0;left:0;right:0;display:flex;overflow-x:auto;background:#071629;border-top:1px solid #294968;z-index:10;padding:6px 3px}.nav button{flex:1;min-width:62px;background:transparent;color:#9bb0ca;font-size:10px;padding:9px 3px}.nav button.active{background:#173650;color:var(--cyan)}
-.item{padding:12px 0;border-bottom:1px solid #29415d}.muted{font-size:12px;color:var(--muted)}.money{color:var(--green);font-weight:bold}.bad{color:var(--red)}.tag{display:inline-block;background:#173c58;color:#7ceaff;border-radius:20px;padding:4px 8px;font-size:10px;margin:3px}.actions{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.empty{text-align:center;color:var(--muted);padding:20px}
-.progress{height:10px;border-radius:20px;background:#263c59;overflow:hidden;margin:12px 0}.progress span{height:100%;display:block;width:0;background:linear-gradient(90deg,#00dfff,#a855f7)}
-.bmw{text-align:center;border:1px solid #315b81;border-radius:17px;padding:17px 10px;background:linear-gradient(135deg,#102440,#1b3150);overflow:hidden}.bmw h2{margin:0;color:#dceeff;letter-spacing:2px}.car{width:100%;max-width:400px;height:140px;margin:10px auto;display:block}.lamp{animation:glow 1.8s ease-in-out infinite alternate}@keyframes glow{from{filter:drop-shadow(0 0 2px #fff);opacity:.65}to{filter:drop-shadow(0 0 13px #00dfff) drop-shadow(0 0 23px #fff);opacity:1}}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;
+background:#080B12;color:#fff;
+min-height:100vh;
+}
+:root{
+--gold:#e9c46a;
+--panel:#121925;
+--muted:#91a0b5;
+}
+header{
+padding:22px 5%;
+display:flex;justify-content:space-between;
+align-items:center;border-bottom:1px solid #26303c;
+}
+.logo{font-size:20px;font-weight:900;color:var(--gold)}
+.logo span{color:white}
+header small{color:var(--muted)}
+.container{padding:25px 5%;max-width:1300px;margin:auto}
+.hero{
+background:linear-gradient(120deg,#17212e,#10141c);
+border:1px solid #343b45;border-radius:20px;
+padding:30px;margin-bottom:25px;
+}
+.hero h1{font-size:30px;margin-bottom:10px}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);line-height:1.6}
+.hero button{margin-top:20px}
+button{
+border:0;background:var(--gold);color:#10131a;
+padding:13px 19px;border-radius:9px;
+font-weight:bold;cursor:pointer;
+}
+button:hover{filter:brightness(1.12)}
+.cards{
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:15px;margin-bottom:25px;
+}
+.card,.panel{
+background:var(--panel);border:1px solid #273343;
+border-radius:15px;padding:20px;
+}
+.card small{color:var(--muted)}
+.card h2{font-size:25px;color:var(--gold);margin-top:13px}
+.section-title{font-size:19px;margin:28px 0 15px}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.action{
+padding:19px;background:#151e2b;
+border:1px solid #303c4b;border-radius:13px;
+cursor:pointer;text-align:center;
+}
+.action:hover{border-color:var(--gold)}
+.action div{font-size:25px;margin-bottom:10px}
+.action small{color:#b8c1ce}
+.content{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+input,select{
+width:100%;padding:13px;margin:8px 0;
+background:#080f19;border:1px solid #344154;
+color:white;border-radius:8px;
+}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th,td{text-align:left;padding:12px 7px;border-bottom:1px solid #293444;font-size:13px}
+th{color:var(--gold)}
+.status{color:#65e6aa}
+footer{text-align:center;padding:30px;color:#64748b;font-size:12px}
+@media(max-width:750px){
+.cards{grid-template-columns:repeat(2,1fr)}
+.actions{grid-template-columns:repeat(2,1fr)}
+.content{grid-template-columns:1fr}
+.hero h1{font-size:24px}
+}
 </style>
 </head>
 <body>
-<header><div class="brand">KHURRAM REPAIR MANAGER PRO</div><div class="sub">REPAIR SHOP • BUSINESS • FINANCE • DREAM GARAGE</div></header>
-<main>
-<section id="home" class="page active">
-<div class="grid">
-<div class="stat"><small>Total Repairs</small><strong id="jobsCount">0</strong></div><div class="stat"><small>Active Repairs</small><strong id="activeCount">0</strong></div><div class="stat"><small>Total Received</small><strong id="income">Rs 0</strong></div><div class="stat"><small>Net Profit</small><strong id="profit">Rs 0</strong></div>
-</div>
-<h2>BMW Dream Fund</h2><div class="bmw"><h2>BMW DREAM GARAGE</h2><p class="muted">ONE DAY INSHAALLAH • TARGET 6 CRORE</p>
-<svg class="car" viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="body" x2="0" y2="1"><stop stop-color="#b8d7f4"/><stop offset=".5" stop-color="#466b91"/><stop offset="1" stop-color="#101d30"/></linearGradient></defs><path d="M42 99L64 76Q85 64 119 59L158 27Q175 14 217 16L281 24Q308 30 331 64L366 77L385 100L376 119H43L34 108Z" fill="url(#body)" stroke="#9bd3ff" stroke-width="2"/><path d="M126 59L165 30Q184 21 215 23L226 59Z" fill="#07182b" stroke="#9bc9ef" stroke-width="2"/><path d="M237 59L233 24L279 30Q300 35 318 59Z" fill="#07182b" stroke="#9bc9ef" stroke-width="2"/><path d="M229 23V96" stroke="#a7d5ff" stroke-width="2"/><path d="M48 92L91 78L111 85L103 101L43 105Z" fill="#e9faff" class="lamp"/><path d="M330 80L367 92L380 105L323 102Z" fill="#e9faff" class="lamp"/><path d="M112 107H311" stroke="#c0e5ff" stroke-width="3"/><circle cx="111" cy="112" r="23" fill="#07111f" stroke="#91b8dd" stroke-width="4"/><circle cx="111" cy="112" r="10" fill="#a8c9e8"/><circle cx="311" cy="112" r="23" fill="#07111f" stroke="#91b8dd" stroke-width="4"/><circle cx="311" cy="112" r="10" fill="#a8c9e8"/><text x="205" y="91" fill="#00e5ff" font-size="12" text-anchor="middle">BMW</text></svg>
-<div class="muted">HEADLIGHTS GLOW • DREAMS IN PROGRESS</div><h2 id="fund">Rs 0</h2><div class="progress"><span id="fundBar"></span></div><div class="muted" id="fundPct">0% completed • Target Rs 60,000,000</div></div>
-<h2>Quick Actions</h2><div class="card"><button onclick="showPage('repairs')">+ New Repair</button><button onclick="showPage('finance')">+ Expense</button><button onclick="showPage('savings')">+ Savings</button><button onclick="showPage('inventory')">+ Part</button></div>
-<h2>Recent Repairs</h2><div class="card" id="recent"></div>
+<header>
+<div class="logo">KHURRAM <span>REPAIR X</span></div>
+<small>PREMIUM MANAGEMENT SYSTEM</small>
+</header>
+
+<main class="container">
+<section class="hero">
+<h1>Welcome to <span>Repair Manager X</span></h1>
+<p>Your professional mobile repairing business control center.<br>
+Manage customers, devices, repairs and business performance.</p>
+<button onclick="showForm()">+ NEW REPAIR JOB</button>
 </section>
-<section id="repairs" class="page"><h2>Repair Management</h2><div class="card"><h3>New Customer / Repair</h3>
-<label>Customer Name</label><input id="customer" placeholder="Customer name"><label>Phone Number</label><input id="phone" type="tel" placeholder="03XXXXXXXXX">
-<label>Device Type</label><select id="device"><option>Mobile</option><option>Laptop</option><option>Desktop PC</option><option>Xbox</option><option>Other</option></select>
-<label>Model</label><input id="model" placeholder="Device model"><label>IMEI / Serial</label><input id="serial" placeholder="Optional"><label>Repair Problem</label><textarea id="problem" placeholder="Describe fault"></textarea>
-<label>Repair Charges PKR</label><input id="charge" type="number" min="0"><label>Parts Cost PKR</label><input id="partCost" type="number" min="0"><label>Amount Received PKR</label><input id="paid" type="number" min="0"><label>Delivery Date</label><input id="delivery" type="date"><label>Customer Approval</label><select id="approval"><option>Pending</option><option>Approved</option><option>Rejected</option></select><button onclick="addJob()">Save Repair</button></div>
-<div class="card"><h3>All Repairs</h3><input id="search" placeholder="Search customer, phone or job ID" oninput="renderJobs()"><div id="jobList"></div></div></section>
-<section id="inventory" class="page"><h2>Parts Inventory</h2><div class="card"><label>Part Name</label><input id="partName" placeholder="Display / Charging flex"><label>Quantity</label><input id="partQty" type="number" min="0"><label>Cost Per Part PKR</label><input id="partPrice" type="number" min="0"><button onclick="addPart()">Save Part</button></div><div class="card"><h3>Stock List</h3><div id="stockList"></div></div></section>
-<section id="finance" class="page"><h2>Income & Expenses</h2><div class="grid"><div class="stat"><small>Received</small><strong id="finIncome">Rs 0</strong></div><div class="stat"><small>Expenses</small><strong id="finExpense">Rs 0</strong></div><div class="stat"><small>Parts Cost</small><strong id="finParts">Rs 0</strong></div><div class="stat"><small>Net Profit</small><strong id="finProfit">Rs 0</strong></div></div>
-<div class="card"><h3>Add Shop Expense</h3><label>Description</label><input id="expenseName" placeholder="Rent / Electricity / Other"><label>Amount PKR</label><input id="expenseAmount" type="number" min="0"><button onclick="addExpense()">Save Expense</button></div><div class="card"><h3>Expense History</h3><div id="expenseList"></div></div></section>
-<section id="savings" class="page"><h2>Savings Management</h2><div class="card"><div class="muted">BMW Dream Fund • 6 Crore Target</div><h2 id="savingTotal">Rs 0</h2><label>Amount PKR</label><input id="savingAmount" type="number" min="1"><label>Transaction</label><select id="savingType"><option value="deposit">Deposit</option><option value="withdraw">Withdrawal</option></select><label>Note</label><input id="savingNote" placeholder="Daily savings"><button onclick="addSaving()">Save Transaction</button></div><div class="card"><h3>Savings History</h3><div id="savingList"></div></div></section>
-<section id="reports" class="page"><h2>Business Reports</h2><div class="card"><div class="item">Total Repairs: <b id="rJobs">0</b></div><div class="item">Payments Received: <b id="rIncome">Rs 0</b></div><div class="item">Parts Cost: <b id="rParts">Rs 0</b></div><div class="item">Expenses: <b id="rExpenses">Rs 0</b></div><div class="item">Net Profit: <b id="rProfit">Rs 0</b></div><div class="item">Outstanding Balance: <b id="rDue">Rs 0</b></div></div>
-<div class="card"><h3>Backup & Restore</h3><p class="muted">Download backup regularly and keep it safe.</p><button onclick="backupData()">Download Backup</button><label>Restore JSON Backup</label><input type="file" id="restoreFile" accept=".json"><button onclick="restoreData()">Restore Backup</button></div></section>
-<section id="settings" class="page"><h2>Settings</h2><div class="card"><label>Shop Name</label><input id="shopName"><button onclick="saveShop()">Save Shop Name</button></div><div class="card"><h3>Security & Data Notice</h3><p class="muted">Offline prototype. Data is stored in this browser on this device. It does not provide secure cloud login, SMS OTP or new-device approval. Export backups before uninstalling or clearing app data.</p><button class="danger" onclick="clearAll()">Delete All Data</button></div></section>
+
+<section class="cards">
+<div class="card"><small>Total Repairs</small><h2 id="total">0</h2></div>
+<div class="card"><small>Pending Jobs</small><h2 id="pending">0</h2></div>
+<div class="card"><small>Completed</small><h2 id="completed">0</h2></div>
+<div class="card"><small>Total Revenue</small><h2 id="revenue">Rs. 0</h2></div>
+</section>
+
+<h3 class="section-title">Business Control Center</h3>
+<section class="actions">
+<div class="action" onclick="showForm()"><div>📱</div>New Repair<br><small>Customer entry</small></div>
+<div class="action" onclick="showJobs()"><div>🔧</div>Repair Jobs<br><small>Track devices</small></div>
+<div class="action" onclick="showStock()"><div>📦</div>Inventory<br><small>Manage parts</small></div>
+<div class="action" onclick="showFinance()"><div>📊</div>Finance<br><small>Business records</small></div>
+</section>
+
+<h3 class="section-title">Repair Management</h3>
+<div class="content">
+<section class="panel" id="formPanel">
+<h3>New Customer Repair</h3>
+<input id="customer" placeholder="Customer Name">
+<input id="phone" placeholder="Phone Number">
+<input id="device" placeholder="Mobile Model">
+<input id="imei" placeholder="IMEI Number">
+<input id="problem" placeholder="Repair Problem">
+<input id="price" type="number" placeholder="Repair Charges (Rs.)">
+<button onclick="addJob()">Save Repair Job</button>
+</section>
+
+<section class="panel">
+<h3>Business Overview</h3>
+<p style="color:#91a0b5;margin-top:15px;line-height:2">
+✦ Customer Management<br>
+✦ Device Repair Tracking<br>
+✦ IMEI Record Management<br>
+✦ Parts Inventory<br>
+✦ Income & Expense Records<br>
+✦ Business Analytics
+</p>
+</section>
+</div>
+
+<h3 class="section-title">Recent Repair Records</h3>
+<section class="panel">
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>Customer</th><th>Device</th><th>Problem</th><th>Status</th></tr></thead>
+<tbody id="jobs"></tbody>
+</table>
+</div>
+</section>
 </main>
-<nav class="nav"><button class="active" onclick="showPage('home',this)">Home</button><button onclick="showPage('repairs',this)">Repairs</button><button onclick="showPage('inventory',this)">Parts</button><button onclick="showPage('finance',this)">Finance</button><button onclick="showPage('savings',this)">Savings</button><button onclick="showPage('reports',this)">Reports</button><button onclick="showPage('settings',this)">Settings</button></nav>
+<footer>KHURRAM REPAIR MANAGER X · PREMIUM EDITION</footer>
+
 <script>
-const KEY="khurramRepairManagerPro_v3";
-function blank(){return {jobs:[],parts:[],expenses:[],savings:[],shop:"Khurram Repair Manager Pro"}}
-function load(){try{let x=JSON.parse(localStorage.getItem(KEY));return x&&Array.isArray(x.jobs)&&Array.isArray(x.parts)&&Array.isArray(x.expenses)&&Array.isArray(x.savings)?x:blank()}catch(e){return blank()}}
-let db=load();
-const $=id=>document.getElementById(id);
-const rs=n=>"Rs "+Number(n||0).toLocaleString("en-PK");
-const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const uid=()=> "KR-"+Date.now().toString().slice(-9)+"-"+Math.floor(Math.random()*90+10);
-function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
-function showPage(id,btn){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));$(id).classList.add("active");document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");else document.querySelector('.nav button[onclick*="home"]').classList.add("active");render()}
+let records=JSON.parse(localStorage.getItem("repairJobs")||"[]");
+
+function save(){
+localStorage.setItem("repairJobs",JSON.stringify(records));
+render();
+}
 function addJob(){
-let customer=$("customer").value.trim(),phone=$("phone").value.trim(),model=$("model").value.trim(),problem=$("problem").value.trim();
-let charge=+$("charge").value||0,partCost=+$("partCost").value||0,paid=+$("paid").value||0;
-if(!customer||!phone||!model||!problem){alert("Customer, phone, model aur problem fill karein.");return}
-if(charge<0||partCost<0||paid<0||paid>charge){alert("Amounts check karein. Received payment charges se zyada nahi ho sakti.");return}
-db.jobs.unshift({id:uid(),date:new Date().toISOString(),customer,phone,device:$("device").value,model,serial:$("serial").value,problem,charge,partCost,paid,delivery:$("delivery").value,approval:$("approval").value,status:"Received"});
-["customer","phone","model","serial","problem","charge","partCost","paid","delivery"].forEach(x=>$(x).value="");save();alert("Repair entry saved!");
+let customer=document.getElementById("customer").value.trim();
+let phone=document.getElementById("phone").value.trim();
+let device=document.getElementById("device").value.trim();
+let imei=document.getElementById("imei").value.trim();
+let problem=document.getElementById("problem").value.trim();
+let price=Number(document.getElementById("price").value);
+
+if(!customer||!phone||!device||!problem){
+alert("Please fill all required fields");return;
 }
-function renderJobs(){
-let q=($("search")?.value||"").toLowerCase(),arr=db.jobs.filter(j=>(j.customer+" "+j.phone+" "+j.id+" "+j.model).toLowerCase().includes(q));
-$("jobList").innerHTML=arr.length?arr.map(j=>`<div class="item"><b>${safe(j.customer)}</b> <span class="tag">${safe(j.id)}</span><div class="muted">${safe(j.device)} • ${safe(j.model)} • ${safe(j.phone)}</div><p>${safe(j.problem)}</p><div>Charges: <b>${rs(j.charge)}</b> | Paid: <b>${rs(j.paid)}</b> | Due: <b class="bad">${rs(j.charge-j.paid)}</b></div><div class="muted">Approval: ${safe(j.approval)} • Status: ${safe(j.status)}</div><div class="actions"><button class="small" onclick="changeStatus('${j.id}')">Status</button><button class="small green" onclick="payment('${j.id}')">Payment</button><button class="small secondary" onclick="receipt('${j.id}')">Receipt</button><button class="small danger" onclick="deleteJob('${j.id}')">Delete</button></div></div>`).join(""):'<div class="empty">No repairs found.</div>';
+records.unshift({customer,phone,device,imei,problem,price,status:"Pending"});
+save();
+["customer","phone","device","imei","problem","price"].forEach(id=>document.getElementById(id).value="");
+alert("Repair job saved successfully!");
 }
-function changeStatus(id){let j=db.jobs.find(x=>x.id===id);if(!j)return;let a=["Received","In Progress","Waiting for Parts","Ready","Delivered"];j.status=a[(a.indexOf(j.status)+1)%a.length];save()}
-function payment(id){let j=db.jobs.find(x=>x.id===id);if(!j)return;let n=Number(prompt("Enter payment in PKR"));if(!Number.isFinite(n)||n<=0)return;if(n>j.charge-j.paid){alert("Payment balance se zyada hai.");return}j.paid+=n;save()}
-function deleteJob(id){if(confirm("Delete this repair entry?")){db.jobs=db.jobs.filter(x=>x.id!==id);save()}}
-function receipt(id){let j=db.jobs.find(x=>x.id===id);if(!j)return;let w=window.open("","_blank");if(!w){alert("Allow pop-ups to print receipt.");return}w.document.write(`<html><body style="font-family:Arial;padding:25px"><h2>${safe(db.shop)}</h2><h3>Repair Receipt</h3><hr><p>Job: ${safe(j.id)}</p><p>Customer: ${safe(j.customer)}</p><p>Phone: ${safe(j.phone)}</p><p>Device: ${safe(j.device)} ${safe(j.model)}</p><p>Problem: ${safe(j.problem)}</p><p>Charges: ${rs(j.charge)}</p><p>Paid: ${rs(j.paid)}</p><p>Balance: ${rs(j.charge-j.paid)}</p><p>Status: ${safe(j.status)}</p><hr><p>Customer Signature: __________________</p><script>window.print()<\/script></body></html>`);w.document.close()}
-function addPart(){let name=$("partName").value.trim(),qty=Number($("partQty").value),price=Number($("partPrice").value);if(!name||!Number.isFinite(qty)||qty<0||!Number.isFinite(price)||price<0){alert("Part details enter karein.");return}let p=db.parts.find(x=>x.name.toLowerCase()===name.toLowerCase());if(p){p.qty+=qty;p.price=price}else db.parts.push({id:uid(),name,qty,price});$("partName").value="";$("partQty").value="";$("partPrice").value="";save()}
-function editStock(id){let p=db.parts.find(x=>x.id===id);if(!p)return;let n=Number(prompt("New stock quantity",p.qty));if(!Number.isFinite(n)||n<0)return;p.qty=n;save()}
-function deletePart(id){if(confirm("Delete this part?")){db.parts=db.parts.filter(x=>x.id!==id);save()}}
-function addExpense(){let name=$("expenseName").value.trim(),amount=Number($("expenseAmount").value);if(!name||!Number.isFinite(amount)||amount<=0){alert("Expense details enter karein.");return}db.expenses.unshift({id:uid(),name,amount,date:new Date().toISOString()});$("expenseName").value="";$("expenseAmount").value="";save()}
-function deleteExpense(id){if(confirm("Delete expense?")){db.expenses=db.expenses.filter(x=>x.id!==id);save()}}
-function fundTotal(){return db.savings.reduce((a,s)=>a+(s.type==="deposit"?s.amount:-s.amount),0)}
-function addSaving(){let amount=Number($("savingAmount").value),type=$("savingType").value,note=$("savingNote").value.trim()||"Savings";if(!Number.isFinite(amount)||amount<=0){alert("Valid amount enter karein.");return}if(type==="withdraw"&&amount>fundTotal()){alert("Available savings se zyada withdrawal nahi ho sakti.");return}db.savings.unshift({id:uid(),amount,type,note,date:new Date().toISOString()});$("savingAmount").value="";$("savingNote").value="";save()}
-function totals(){let income=db.jobs.reduce((a,j)=>a+j.paid,0),parts=db.jobs.reduce((a,j)=>a+j.partCost,0),expenses=db.expenses.reduce((a,e)=>a+e.amount,0),due=db.jobs.reduce((a,j)=>a+Math.max(0,j.charge-j.paid),0);return {income,parts,expenses,due,profit:income-parts-expenses}}
 function render(){
-let t=totals();$("jobsCount").textContent=db.jobs.length;$("activeCount").textContent=db.jobs.filter(j=>j.status!=="Delivered").length;$("income").textContent=rs(t.income);$("profit").textContent=rs(t.profit);
-$("finIncome").textContent=rs(t.income);$("finExpense").textContent=rs(t.expenses);$("finParts").textContent=rs(t.parts);$("finProfit").textContent=rs(t.profit);
-$("rJobs").textContent=db.jobs.length;$("rIncome").textContent=rs(t.income);$("rParts").textContent=rs(t.parts);$("rExpenses").textContent=rs(t.expenses);$("rProfit").textContent=rs(t.profit);$("rDue").textContent=rs(t.due);
-let fund=fundTotal(),pct=Math.min(100,fund/60000000*100);$("fund").textContent=rs(fund);$("fundBar").style.width=pct+"%";$("fundPct").textContent=pct.toFixed(3)+"% completed • Target Rs 60,000,000";$("savingTotal").textContent=rs(fund);
-$("recent").innerHTML=db.jobs.slice(0,5).map(j=>`<div class="item"><b>${safe(j.customer)}</b><div class="muted">${safe(j.id)} • ${safe(j.model)} • ${safe(j.status)}</div></div>`).join("")||'<div class="empty">Recent repairs will appear here.</div>';
-$("stockList").innerHTML=db.parts.map(p=>`<div class="item"><b>${safe(p.name)}</b><div class="muted">Stock: ${p.qty} • Cost: ${rs(p.price)}</div>${p.qty<=2?'<span class="tag">LOW STOCK</span>':''}<button class="small" onclick="editStock('${p.id}')">Edit</button><button class="small danger" onclick="deletePart('${p.id}')">Delete</button></div>`).join("")||'<div class="empty">No parts added.</div>';
-$("expenseList").innerHTML=db.expenses.map(e=>`<div class="item">${safe(e.name)} <b class="bad">${rs(e.amount)}</b><div class="muted">${new Date(e.date).toLocaleDateString()}</div><button class="small danger" onclick="deleteExpense('${e.id}')">Delete</button></div>`).join("")||'<div class="empty">No expenses yet.</div>';
-$("savingList").innerHTML=db.savings.map(s=>`<div class="item">${safe(s.note)} <b class="${s.type==="deposit"?"money":"bad"}">${s.type==="deposit"?"+":"-"}${rs(s.amount)}</b><div class="muted">${new Date(s.date).toLocaleString()}</div></div>`).join("")||'<div class="empty">No savings yet.</div>';
-renderJobs();
+document.getElementById("total").textContent=records.length;
+document.getElementById("pending").textContent=records.filter(x=>x.status==="Pending").length;
+document.getElementById("completed").textContent=records.filter(x=>x.status==="Completed").length;
+let revenue=records.filter(x=>x.status==="Completed").reduce((a,b)=>a+b.price,0);
+document.getElementById("revenue").textContent="Rs. "+revenue.toLocaleString();
+document.getElementById("jobs").innerHTML=records.map((x,i)=>`
+<tr>
+<td>${escapeHTML(x.customer)}</td>
+<td>${escapeHTML(x.device)}</td>
+<td>${escapeHTML(x.problem)}</td>
+<td><select onchange="changeStatus(${i},this.value)">
+<option ${x.status==="Pending"?"selected":""}>Pending</option>
+<option ${x.status==="In Progress"?"selected":""}>In Progress</option>
+<option ${x.status==="Completed"?"selected":""}>Completed</option>
+</select></td>
+</tr>`).join("");
 }
-function backupData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"}),a=document.createElement("a"),url=URL.createObjectURL(blob);a.href=url;a.download="Khurram-Repair-Backup.json";a.click();URL.revokeObjectURL(url)}
-function restoreData(){let f=$("restoreFile").files[0];if(!f){alert("Select JSON backup.");return}let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d||!Array.isArray(d.jobs)||!Array.isArray(d.parts)||!Array.isArray(d.expenses)||!Array.isArray(d.savings))throw 0;if(!confirm("Replace current data with backup?"))return;db=d;save();alert("Backup restored.")}catch(e){alert("Invalid backup file.")}};r.readAsText(f)}
-function saveShop(){db.shop=$("shopName").value.trim()||"Khurram Repair Manager Pro";save();alert("Shop name saved.")}
-function clearAll(){if(!confirm("All app data will be deleted. Have you downloaded a backup?"))return;if(!confirm("Final confirmation: delete all data?"))return;db=blank();save();alert("App data cleared.")}
-$("shopName").value=db.shop||"Khurram Repair Manager Pro";render();
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function changeStatus(i,v){records[i].status=v;save()}
+function showForm(){document.getElementById("formPanel").scrollIntoView({behavior:"smooth"})}
+function showJobs(){document.getElementById("jobs").scrollIntoView({behavior:"smooth"})}
+function showStock(){alert("Inventory module: next development stage")}
+function showFinance(){alert("Finance module: next development stage")}
+render();
 </script>
 </body>
 </html>
