@@ -1,182 +1,188 @@
+```html
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>KHURRAM REPAIR MANAGER PRO</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khurram Repair Manager Pro</title>
   <style>
     :root {
-      --bg-deep: #040b16;
-      --bg-mid: #08172b;
-      --card-bg: rgba(10, 26, 48, 0.86);
-      --card-border: rgba(45, 212, 255, 0.24);
-      --input-bg: rgba(6, 17, 33, 0.92);
-      --text-main: #f1f7ff;
-      --text-muted: #93b0cf;
-      --cyan: #25d6ff;
-      --cyan-glow: rgba(37, 214, 255, 0.45);
-      --blue-btn: linear-gradient(135deg, #2563eb, #3b82f6);
-      --green: #22c55e;
-      --amber: #f59e0b;
-      --red: #ef4444;
-      --nav-h: 66px;
+      --bg-top: #040f1e;
+      --bg-bottom: #01060d;
+      --card: rgba(7, 23, 44, 0.84);
+      --card-border: rgba(34, 211, 238, 0.22);
+      --input-bg: #051324;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #22d3ee;
+      --accent-2: #3b82f6;
+      --mint: #2ce8d8;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --btn: #2563eb;
+      --btn-hover: #3b82f6;
+      --nav-bg: rgba(4, 13, 25, 0.96);
+      --nav-active: #102a46;
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100%;
-      background: var(--bg-deep);
-      color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Nastaliq Urdu", sans-serif;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Nastaliq Urdu', sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 94px;
       overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    /* Animated Neon Line Background */
+    /* RTL Support for Urdu */
+    body.rtl { direction: rtl; }
+    body.rtl .ltr-num { direction: ltr; unicode-bidi: embed; display: inline-block; }
+
+    /* ===== ANIMATED NEON LIGHT-LINE BACKGROUND ===== */
     .neon-bg {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(14, 116, 144, 0.28), transparent 55%),
-        linear-gradient(180deg, #051122 0%, #040b16 55%, #020711 100%);
       overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(34, 211, 238, 0.08), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(59, 130, 246, 0.09), transparent 45%);
     }
+
     .neon-line {
       position: absolute;
       height: 2px;
-      width: 48%;
-      background: linear-gradient(90deg, transparent, var(--cyan), #a855f7, transparent);
-      filter: drop-shadow(0 0 8px var(--cyan-glow));
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, var(--accent), #fff, var(--accent-2), transparent);
+      box-shadow: 0 0 12px var(--accent), 0 0 24px rgba(34, 211, 238, 0.5);
       opacity: 0.45;
-      animation: streak var(--dur, 7s) linear infinite;
-      top: var(--top, 20%);
-      left: -55%;
-    }
-    .neon-line.v {
-      width: 2px;
-      height: 40%;
-      top: -45%;
-      left: var(--left, 50%);
-      background: linear-gradient(180deg, transparent, var(--cyan), transparent);
-      animation: streakV var(--dur, 9s) linear infinite;
-    }
-    @keyframes streak {
-      0% { transform: translateX(0); opacity: 0; }
-      15% { opacity: 0.65; }
-      85% { opacity: 0.65; }
-      100% { transform: translateX(310%); opacity: 0; }
-    }
-    @keyframes streakV {
-      0% { transform: translateY(0); opacity: 0; }
-      20% { opacity: 0.45; }
-      80% { opacity: 0.45; }
-      100% { transform: translateY(310%); opacity: 0; }
+      animation: driftH linear infinite;
     }
 
-    /* Lock Screen */
-    #lockScreen {
+    .neon-line.v {
+      width: 2px;
+      height: 220px;
+      background: linear-gradient(180deg, transparent, var(--mint), #fff, var(--accent-2), transparent);
+      animation: driftV linear infinite;
+    }
+
+    @keyframes driftH {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(120vw); }
+    }
+
+    @keyframes driftV {
+      0% { transform: translateY(-120%); }
+      100% { transform: translateY(120vh); }
+    }
+
+    /* Keep content above neon background */
+    header, main, .bottom-nav { position: relative; z-index: 2; }
+
+    /* ===== LOGIN OVERLAY ===== */
+    #login-overlay {
       position: fixed;
       inset: 0;
-      z-index: 999;
+      z-index: 200;
+      background: radial-gradient(circle at center, rgba(6, 26, 52, 0.96), rgba(2, 8, 16, 0.99));
+      backdrop-filter: blur(14px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: radial-gradient(circle at 50% 25%, rgba(37, 214, 255, 0.16), rgba(3, 8, 17, 0.98) 70%);
-      backdrop-filter: blur(12px);
-    }
-    .lock-card {
-      width: 100%;
-      max-width: 390px;
-      background: rgba(8, 22, 42, 0.94);
-      border: 1px solid rgba(37, 214, 255, 0.42);
-      border-radius: 22px;
-      padding: 26px 22px;
-      box-shadow: 0 0 36px rgba(37, 214, 255, 0.18);
-      text-align: center;
-    }
-    .lock-title {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      color: var(--cyan);
-      text-shadow: 0 0 16px var(--cyan-glow);
-    }
-    .lock-sub {
-      margin: 6px 0 18px;
-      font-size: 11px;
-      letter-spacing: 1.5px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-    .pin-dots {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .pin-dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      border: 2px solid var(--cyan);
-      background: transparent;
-      transition: 0.15s;
-    }
-    .pin-dot.filled {
-      background: var(--cyan);
-      box-shadow: 0 0 12px var(--cyan);
-    }
-    .keypad {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 12px;
-    }
-    .key-btn {
-      padding: 14px 0;
-      border-radius: 14px;
-      border: 1px solid rgba(37, 214, 255, 0.25);
-      background: rgba(12, 31, 58, 0.9);
-      color: var(--text-main);
-      font-size: 19px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .key-btn:active { transform: scale(0.95); background: rgba(37, 214, 255, 0.22); }
-    .lock-err {
-      min-height: 20px;
-      color: #f87171;
-      font-size: 13px;
-      margin-top: 8px;
     }
 
-    /* App Shell */
-    .app-shell {
-      position: relative;
-      z-index: 1;
-      max-width: 560px;
-      margin: 0 auto;
-      min-height: 100vh;
-      padding-bottom: calc(var(--nav-h) + 28px);
+    #login-overlay.hidden { display: none; }
+
+    .login-box {
+      width: 100%;
+      max-width: 390px;
+      background: rgba(8, 25, 48, 0.92);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: 22px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(34, 211, 238, 0.16), 0 20px 45px rgba(0, 0, 0, 0.6);
     }
-    header.top-bar {
+
+    .login-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(59, 130, 246, 0.25));
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.28);
+    }
+
+    .login-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .login-error {
+      color: var(--danger);
+      font-size: 0.85rem;
+      margin-top: 8px;
+      min-height: 20px;
+    }
+
+    /* ===== HEADER ===== */
+    header {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(5, 16, 32, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(37, 214, 255, 0.2);
+      z-index: 30;
+      background: rgba(4, 15, 29, 0.92);
+      backdrop-filter: blur(10px);
       padding: 12px 14px;
+      border-bottom: 1px solid rgba(34, 211, 238, 0.18);
+    }
+
+    .header-inner {
+      max-width: 620px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
+
     .brand-title {
-      margin: 0;
-      font-size: 16px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: var(--mint);
+      text-shadow: 0 0 14px rgba(44, 232, 216, 0.45);
+    }
+
+    .brand-sub {
+      margin-top: 2px;
+      font-size: 0.68rem;
+      letter-spacing: 1px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      background: rgba(16, 42, 70, 0.88);
+      color: var(--text);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.75rem;
+      fo
